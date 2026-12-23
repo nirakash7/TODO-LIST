@@ -1,0 +1,59 @@
+
+### Create a new task
+POST http://localhost:5000/api/tasks
+Content-Type: application/json
+
+{
+    "title": "Learn Node.js",
+    "description": "Complete my To-Do List REST API project",
+    "isCompleted": false
+}
+
+
+### Get all tasks
+GET http://localhost:5000/api/tasks
+
+
+
+### Get task by ID
+GET http://localhost:5000/api/tasks/6b1ea86d30d23d2484b2842b
+
+
+
+### Update a task
+PATCH http://localhost:5000/api/tasks/6b1ea86d30d23d2484b2842b
+Content-Type: application/json
+
+{
+    "isCompleted": true
+}
+
+
+
+### Delete a task
+DELETE http://localhost:5000/api/tasks/6b1ea86d30d23d2484b2842b
+
+
+### Get completed tasks
+GET http://localhost:5000/api/tasks?completed=true
+
+
+
+### Test invalid task - missing title
+POST http://localhost:5000/api/tasks
+Content-Type: application/json
+
+{
+    "description": "This task has no title",
+    "isCompleted": false
+}
+
+
+
+### Test invalid filter
+GET http://localhost:5000/api/tasks?completed=maybe
+
+
+
+### Test invalid task ID
+GET http://localhost:5000/api/tasks/12345
